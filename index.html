@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जिल्हा परिषद पूर्ण प्राथमिक शाळा मणचे नं १, ता. देवगड, जि. सिंधुदुर्ग</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS for Excel/CSV Import -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Attractive Marathi Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body, input, select, textarea, button {
+            font-family: 'Noto Sans Devanagari', sans-serif !important;
+        }
+        h1, h2, h3, h4, #page-title {
+            font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif !important;
+        }
+        p, td, th, span, label {
+            line-height: 1.65;
+        }
+        @keyframes nikaalBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.04); }
+        }
+        .blink-nikaal {
+            animation: nikaalBlink 1.2s ease-in-out infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Print styles specifically for Bonafide Certificate */
+        @media print {
+            body * { visibility: hidden; }
+            #bonafide-print-area, #bonafide-print-area * { visibility: visible; }
+            #bonafide-print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                border: none !important;
+                box-shadow: none !important;
+                background: white !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- ======================== PUBLIC / LOGIN SCREEN ======================== -->
+    <div id="login-screen" class="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-white to-blue-50">
+        <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-8 space-y-6">
+            <!-- Header & Suvichar -->
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-3xl shadow-md">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-indigo-900">जिल्हा परिषद पूर्ण प्राथमिक शाळा मणचे नं १</h1>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600">ता. देवगड, जि. सिंधुदुर्ग | केंद्र: मणचे | पिन: ४१६८११</p>
+                <div class="flex flex-wrap justify-center gap-2 text-[11px] font-bold">
+                    <span class="bg-indigo-100 text-indigo-800 px-3 py-0.5 rounded-full">UDISE: 27330104001</span>
+                    <span class="bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-full">स्थापना: १९२५</span>
+                    <span class="bg-sky-100 text-sky-800 px-3 py-0.5 rounded-full">इयत्ता: १ ते ७ (मराठी माध्यम)</span>
+                </div>
+                <p class="text-sm text-indigo-600 font-semibold italic">“शिक्षण हेच सर्वोत्तम धन आहे; ज्ञानानेच जीवन उजळते.”</p>
+                <span class="inline-block bg-amber-400 text-amber-950 font-bold text-xs px-4 py-1 rounded-full shadow-sm">
+                    आजच प्रवेश निश्चित करा!
+                </span>
+            </div>
+
+            <!-- Login Form -->
+            <form onsubmit="handleLogin(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="login-user" type="text" placeholder="युझरनेम" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" required>
+                    <input id="login-pass" type="password" placeholder="पासवर्ड" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl shadow transition">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i>लॉगिन करा
+                </button>
+            </form>
+
+            <!-- Public Quick Access Buttons (Outside Login) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <button onclick="openPublicModal('public-bonafide-modal')" class="col-span-2 sm:col-span-3 p-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md text-sm font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-certificate text-lg text-amber-300"></i>बोनाफाईड प्रमाणपत्र मागणी (ऑनलाईन अर्ज)
+                </button>
+                <button onclick="openPublicModal('public-board-modal')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-chalkboard text-lg"></i>शाळा फलक
+                </button>
+                <button onclick="openPublicModal('public-plans-modal')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-calendar-days text-lg"></i>आगामी नियोजन
+                </button>
+                <button onclick="openPublicModal('public-results-modal')" class="blink-nikaal p-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-square-poll-vertical text-lg"></i>परीक्षा निकाल
+                </button>
+                <button onclick="openPublicModal('public-suggestion-modal')" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-comments text-lg"></i>पालक सूचना द्या
+                </button>
+                <button onclick="openPublicModal('public-donation-modal')" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-hand-holding-heart text-lg"></i>शाळा मदत निधी
+                </button>
+                <button onclick="openPublicModal('public-doc-modal')" class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-file-arrow-up text-lg"></i>कागदपत्र / अर्ज पाठवा
+                </button>
+            </div>
+
+            <!-- Public Social Media Links -->
+            <div id="public-social-links" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+
+            <!-- Public School Profile & Facilities Summary -->
+            <div class="border-t pt-4 space-y-2.5">
+                <h3 class="text-center font-bold text-indigo-900 text-sm">शाळेची अधिकृत माहिती व सुविधा (२०२६-२७)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+                    <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-100"><div class="font-bold text-indigo-800 text-sm">६</div><div>सुस्थितीतील वर्गखोल्या</div></div>
+                    <div class="p-2 rounded-xl bg-sky-50 border border-sky-100"><div class="font-bold text-sky-800 text-sm">२</div><div>स्मार्ट क्लासरूम</div></div>
+                    <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-100"><div class="font-bold text-emerald-800 text-sm">होय</div><div>डिजिटल ग्रंथालय व इंटरनेट</div></div>
+                    <div class="p-2 rounded-xl bg-amber-50 border border-amber-100"><div class="font-bold text-amber-800 text-sm">होय</div><div>क्रीडांगण व रॅम्प</div></div>
+                </div>
+                <p class="text-[11px] text-center text-slate-500">
+                    इतर सुविधा: ICT लॅब, प्रोजेक्टर (२), लॅपटॉप, टॅबलेट, प्रिंटर, पिण्याचे शुद्ध पाणी, मुला-मुलींसाठी स्वतंत्र व CWSN अनुकूल स्वच्छतागृहे, रेन वॉटर हार्वेस्टिंग, अंगणवाडी (७ मुले, ८ मुली).
+                </p>
+            </div>
+
+            <!-- Public Officials & Teachers Section -->
+            <div class="border-t pt-4 space-y-3">
+                <h3 class="text-center font-bold text-indigo-900 text-sm">प्रमुख पदाधिकारी व शिक्षकवृंद</h3>
+                <div id="public-people-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Visitor Counter & Credit -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-3 border-t text-xs text-slate-500">
+                <div class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-eye mr-1"></i> एकूण भेटी: <span id="public-visitor-count">1</span>
+                </div>
+                <div>वेबसाइट संकलन नाव - <strong class="text-slate-700">RAMESHWAR BABU SHRIRAME</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== MAIN APP (AFTER LOGIN) ======================== -->
+    <div id="main-app" class="min-h-screen flex flex-col hidden">
+        <!-- Top Header -->
+        <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-30 no-print">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-school text-xl"></i>
+                    <h1 class="text-sm sm:text-lg font-bold leading-tight">जिल्हा परिषद पूर्ण प्राथमिक शाळा मणचे नं १</h1>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadIndexHtml()" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i><span class="hidden sm:inline">index.html</span>
+                    </button>
+                    <button onclick="handleLogout()" class="bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg text-xs font-semibold">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i>बाहेर पडा
+                    </button>
+                </div>
+            </div>
+            <!-- Scrollable Tab Navigation -->
+            <nav class="bg-indigo-800 px-3 py-2">
+                <div id="desktop-tabs" class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-xs font-semibold"></div>
+            </nav>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 pb-24">
+            <div id="tab-content" class="space-y-6"></div>
+        </main>
+    </div>
+
+    <!-- ======================== FULL PHOTO VIEWER MODAL ======================== -->
+    <div id="photo-viewer-modal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4 no-print">
+        <img id="photo-viewer-img" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl">
+    </div>
+
+    <!-- ======================== PUBLIC MODALS ======================== -->
+    <!-- Public Bonafide Request Modal -->
+    <div id="public-bonafide-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <form onsubmit="submitPublicBonafide(event)" class="bg-white rounded-2xl max-w-md w-full p-5 max-h-[90vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-indigo-800"><i class="fa-solid fa-certificate mr-2 text-amber-500"></i>बोनाफाईड प्रमाणपत्र मागणी</h3>
+                <button type="button" onclick="closeModal('public-bonafide-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <p class="text-xs text-slate-500">खालील माहिती अचूक भरा. तुमचा अर्ज शाळेच्या डॅशबोर्डवर जमा होईल आणि व्हॉट्सॲपवरही पाठवता येईल.</p>
+            <input id="pub-bf-name" type="text" placeholder="विद्यार्थ्याचे पूर्ण नाव" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <div class="grid grid-cols-2 gap-2">
+                <select id="pub-bf-class" class="w-full border rounded-xl p-2.5 text-sm">
+                    <option value="इयत्ता 1">इयत्ता 1</option>
+                    <option value="इयत्ता 2">इयत्ता 2</option>
+                    <option value="इयत्ता 3">इयत्ता 3</option>
+                    <option value="इयत्ता 4">इयत्ता 4</option>
+                    <option value="इयत्ता 5">इयत्ता 5</option>
+                    <option value="इयत्ता 6">इयत्ता 6</option>
+                    <option value="इयत्ता 7">इयत्ता 7</option>
+                </select>
+                <input id="pub-bf-dob" type="date" placeholder="जन्मतारीख" class="w-full border rounded-xl p-2.5 text-sm" required>
+            </div>
+            <input id="pub-bf-gr" type="text" placeholder="जनरल रजि. क्र. / GR No. (माहित असल्यास)" class="w-full border rounded-xl p-2.5 text-sm">
+            <input id="pub-bf-caste" type="text" placeholder="जात / प्रवर्ग (ऐच्छिक)" class="w-full border rounded-xl p-2.5 text-sm">
+            <input id="pub-bf-phone" type="tel" placeholder="पालक व्हॉट्सॲप मोबाईल नंबर" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-bf-reason" type="text" placeholder="बोनाफाईड कशासाठी हवे? (उदा. आधार कार्ड, बँक खाते)" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl font-bold shadow">
+                <i class="fa-solid fa-paper-plane mr-1"></i>अर्ज पाठवा व व्हॉट्सॲपवर कळवा
+            </button>
+        </form>
+    </div>
+
+    <div id="public-board-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 max-h-[85vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-emerald-800"><i class="fa-solid fa-chalkboard mr-2"></i>शाळा फलक</h3>
+                <button onclick="closeModal('public-board-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <div id="public-board-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <div id="public-plans-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 max-h-[85vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-sky-800"><i class="fa-solid fa-calendar-days mr-2"></i>आगामी नियोजन</h3>
+                <button onclick="closeModal('public-plans-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <div id="public-plans-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <div id="public-results-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 max-h-[85vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-red-700"><i class="fa-solid fa-square-poll-vertical mr-2"></i>परीक्षा निकाल (वर्गानुसार)</h3>
+                <button onclick="closeModal('public-results-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <!-- Class filter buttons for Public Results -->
+            <div id="public-results-filters" class="flex flex-wrap gap-1.5 pb-1"></div>
+            <div id="public-results-content" class="space-y-4 overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <div id="public-suggestion-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <form onsubmit="submitPublicSuggestion(event)" class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-amber-800">पालक सूचना द्या</h3>
+                <button type="button" onclick="closeModal('public-suggestion-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <input id="pub-sug-name" type="text" placeholder="पालकाचे नाव" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-sug-phone" type="tel" placeholder="मोबाईल क्रमांक" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-sug-class" type="text" placeholder="विद्यार्थ्याची इयत्ता" class="w-full border rounded-xl p-2.5 text-sm">
+            <textarea id="pub-sug-text" rows="3" placeholder="आपली सूचना लिहा..." class="w-full border rounded-xl p-2.5 text-sm" required></textarea>
+            <button type="submit" class="w-full bg-amber-600 text-white py-2.5 rounded-xl font-bold">सूचना पाठवा</button>
+        </form>
+    </div>
+
+    <div id="public-donation-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-purple-800"><i class="fa-solid fa-hand-holding-heart mr-2"></i>शाळा मदत निधी</h3>
+                <button onclick="closeModal('public-donation-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <div id="public-donation-content" class="space-y-2 text-sm"></div>
+        </div>
+    </div>
+
+    <div id="public-doc-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4 no-print">
+        <form onsubmit="submitPublicDocument(event)" class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-rose-800">कागदपत्र / अर्ज पाठवा</h3>
+                <button type="button" onclick="closeModal('public-doc-modal')" class="text-slate-500 text-xl">×</button>
+            </div>
+            <input id="pub-doc-name" type="text" placeholder="तुमचे नाव" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-doc-phone" type="tel" placeholder="मोबाईल क्रमांक" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-doc-subject" type="text" placeholder="विषय" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <textarea id="pub-doc-note" rows="2" placeholder="तपशील..." class="w-full border rounded-xl p-2.5 text-sm"></textarea>
+            <input id="pub-doc-files" type="file" accept="image/*" multiple class="w-full text-xs">
+            <button type="submit" class="w-full bg-rose-600 text-white py-2.5 rounded-xl font-bold">पाठवा</button>
+        </form>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm shadow-xl hidden no-print"></div>
+
+    <!-- ======================== JAVASCRIPT LOGIC ======================== -->
+    <script>
+        const DEFAULT_PEOPLE = [
+            { id: 'coord', role: 'केंद्रसमन्वयक', name: 'मा. श्री. राधाकृष्ण दत्तात्रय नागरगोजे', photo: '', info: 'केंद्र: मणचे' },
+            { id: 'smc', role: 'शाळा व्यवस्थापन समिती अध्यक्ष', name: 'मा. श्री. रमाकांत घाडी', photo: '', info: 'शाळा व्यवस्थापन समिती' },
+            { id: 't1', role: 'प्रभारी मुख्याध्यापक (B.Sc., B.Ed.)', name: 'श्री. विराज विठ्ठल आंबेकर', photo: '', info: 'रुजू: 16/09/2019 | विषय: गणित, विज्ञान' },
+            { id: 't2', role: 'पदवीधर शिक्षक (M.A., B.Ed.)', name: 'श्री. चिंतामणी सहदेव पवार', photo: '', info: 'रुजू: 16/12/1993 | विषय: इतिहास, समाजशास्त्र' },
+            { id: 't3', role: 'शिक्षक (M.A., B.Ed.)', name: 'श्री. रामेश्वर बाबू श्रीरामे', photo: '', info: 'रुजू: 24/05/2024 | विषय: सर्व विषय, इंग्रजी' },
+            { id: 't4', role: 'शिक्षक (B.A., D.Ed.)', name: 'श्री. सुनील शिवाजी पाटील', photo: '', info: 'रुजू: 08/08/2024 | विषय: सर्व विषय (प्राथमिक)' }
+        ];
+
+        const TABS = [
+            { id: 'dashboard', label: 'डॅशबोर्ड', icon: 'fa-house' },
+            { id: 'bonafide', label: 'बोनाफाईड', icon: 'fa-certificate' },
+            { id: 'students', label: 'विद्यार्थी माहिती', icon: 'fa-user-graduate' },
+            { id: 'teachers', label: 'शिक्षक माहिती', icon: 'fa-chalkboard-user' },
+            { id: 'board', label: 'शाळा फलक', icon: 'fa-chalkboard' },
+            { id: 'plans', label: 'आगामी नियोजन', icon: 'fa-calendar-days' },
+            { id: 'timetable', label: 'परीक्षा वेळापत्रक', icon: 'fa-table' },
+            { id: 'results', label: 'निकाल', icon: 'fa-square-poll-vertical', blink: true },
+            { id: 'homework', label: 'घरचा अभ्यास', icon: 'fa-book-open' },
+            { id: 'messages', label: 'संदेश', icon: 'fa-paper-plane' },
+            { id: 'contacts', label: 'पालक संपर्क', icon: 'fa-address-book' },
+            { id: 'meetings', label: 'पालक सभा', icon: 'fa-users' },
+            { id: 'suggestions', label: 'पालक सूचना', icon: 'fa-comments' },
+            { id: 'sports', label: 'क्रीडा महोत्सव', icon: 'fa-trophy' },
+            { id: 'achievements', label: 'विशेष कामगिरी', icon: 'fa-award' },
+            { id: 'committees', label: 'विविध समित्या', icon: 'fa-sitemap' },
+            { id: 'documents', label: 'कागदपत्रे', icon: 'fa-folder-open' },
+            { id: 'fund', label: 'मदत निधी', icon: 'fa-hand-holding-heart' },
+            { id: 'survey', label: 'सर्वेक्षण', icon: 'fa-clipboard-list' },
+            { id: 'photos', label: 'फोटो', icon: 'fa-images' },
+            { id: 'social', label: 'सोशल मीडिया', icon: 'fa-share-nodes' }
+        ];
+
+        const CLASS_LIST = ['इयत्ता 1', 'इयत्ता 2', 'इयत्ता 3', 'इयत्ता 4', 'इयत्ता 5', 'इयत्ता 6', 'इयत्ता 7'];
+
+        let currentTab = 'dashboard';
+        let selectedAdminResultClass = 'सर्व';
+        let selectedPublicResultClass = 'सर्व';
+
+        function getData(key, fallback = []) {
+            try { return JSON.parse(localStorage.getItem('school_' + key)) ?? fallback; }
+            catch { return fallback; }
+        }
+        function setData(key, val) {
+            try { localStorage.setItem('school_' + key, JSON.stringify(val)); }
+            catch { showToast('स्टोरेज पूर्ण झाले आहे! कृपया कमी आकाराचे फोटो वापरा.'); }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2800);
+        }
+
+        function viewFullPhoto(src) {
+            document.getElementById('photo-viewer-img').src = src;
+            document.getElementById('photo-viewer-modal').classList.remove('hidden');
+        }
+
+        async function readFilesAsDataURLs(inputEl) {
+            const files = Array.from(inputEl?.files || []);
+            return Promise.all(files.map(f => new Promise(res => {
+                const r = new FileReader();
+                r.onload = () => res(r.result);
+                r.readAsDataURL(f);
+            })));
+        }
+
+        function renderPhotoGrid(photos = []) {
+            if (!photos || !photos.length) return '';
+            return `<div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-2">
+                ${photos.map(src => `<img src="${src}" onclick="viewFullPhoto('${src}')" class="w-full h-20 object-cover rounded-lg cursor-pointer border hover:opacity-90">`).join('')}
+            </div>`;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === '7588087168' && p === 'Sai@123') {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                renderNav();
+                switchTab('dashboard');
+            } else {
+                showToast('चुकीचे युझरनेम किंवा पासवर्ड!');
+            }
+        }
+        function handleLogout() {
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            renderPublicScreen();
+        }
+
+        function renderNav() {
+            const bfPending = getData('bonafide_requests', []).length;
+            document.getElementById('desktop-tabs').innerHTML = TABS.map(t => `
+                <button onclick="switchTab('${t.id}')" class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition ${currentTab === t.id ? 'bg-white text-indigo-800 shadow' : 'text-indigo-100 hover:bg-indigo-700'} ${t.blink ? 'blink-nikaal !text-yellow-300' : ''}">
+                    <i class="fa-solid ${t.icon}"></i><span>${t.label}</span>
+                    ${t.id === 'bonafide' && bfPending > 0 ? `<span class="bg-amber-400 text-amber-950 text-[10px] font-bold px-1.5 rounded-full">${bfPending}</span>` : ''}
+                </button>
+            `).join('');
+        }
+
+        function switchTab(id) {
+            currentTab = id;
+            renderNav();
+            const container = document.getElementById('tab-content');
+            if (id === 'dashboard') renderDashboard(container);
+            else if (id === 'bonafide') renderBonafideTab(container);
+            else if (id === 'students') renderStudentsTab(container);
+            else if (id === 'teachers') renderGenericEntryTab(container, id);
+            else if (id === 'results') renderResultsTab(container);
+            else if (id === 'suggestions') renderSuggestionsTab(container);
+            else if (id === 'fund') renderFundTab(container);
+            else if (id === 'social') renderSocialTab(container);
+            else if (id === 'documents') renderDocumentsTab(container);
+            else if (id === 'contacts') renderContactsTab(container);
+            else if (['homework', 'messages'].includes(id)) renderWhatsAppTab(container, id);
+            else renderGenericEntryTab(container, id);
+        }
+
+        function renderDashboard(el) {
+            const people = getData('people', DEFAULT_PEOPLE);
+            const achievements = getData('achievements', []);
+            const visits = localStorage.getItem('school_visits') || '1';
+            const bfCount = getData('bonafide_requests', []).length;
+            el.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-3xl p-6 shadow-lg text-center space-y-2">
+                    <p class="text-lg sm:text-xl font-bold">“शिक्षण हेच सर्वोत्तम धन आहे; ज्ञानानेच जीवन उजळते.”</p>
+                    <span class="inline-block bg-amber-400 text-amber-950 font-bold text-xs px-4 py-1 rounded-full">आजच प्रवेश निश्चित करा</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+                        <div class="text-2xl font-bold text-indigo-700">${visits}</div>
+                        <div class="text-xs text-slate-500">वेबसाइट भेटी</div>
+                    </div>
+                    <div onclick="switchTab('bonafide')" class="bg-white p-4 rounded-2xl shadow-sm border text-center cursor-pointer hover:bg-indigo-50">
+                        <div class="text-2xl font-bold text-amber-600">${bfCount}</div>
+                        <div class="text-xs text-slate-500">बोनाफाईड अर्ज</div>
+                    </div>
+                    <div onclick="switchTab('results')" class="bg-white p-4 rounded-2xl shadow-sm border text-center cursor-pointer hover:bg-emerald-50">
+                        <div class="text-2xl font-bold text-emerald-600">${getData('results').length}</div>
+                        <div class="text-xs text-slate-500">निकाल नोंदी</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+                        <div class="text-2xl font-bold text-purple-600">${getData('suggestions').length}</div>
+                        <div class="text-xs text-slate-500">पालक सूचना</div>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">प्रमुख पदाधिकारी व शिक्षक (फोटो अपलोड सुविधा)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${people.map((p, i) => `
+                            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border">
+                                <div class="flex items-center gap-3">
+                                    ${p.photo ? `<img src="${p.photo}" onclick="viewFullPhoto('${p.photo}')" class="w-12 h-12 rounded-full object-cover border cursor-pointer">` : `<div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-user"></i></div>`}
+                                    <div>
+                                        <div class="text-xs font-bold text-indigo-600">${p.role}</div>
+                                        <div class="font-semibold text-sm">${p.name}</div>
+                                        ${p.info ? `<div class="text-[11px] text-slate-500">${p.info}</div>` : ''}
+                                    </div>
+                                </div>
+                                <label class="bg-indigo-600 text-white text-xs px-3 py-1.5 rounded-lg cursor-pointer hover:bg-indigo-700">
+                                    फोटो <input type="file" accept="image/*" class="hidden" onchange="uploadPersonPhoto(${i}, this)">
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ${achievements.length ? `<div class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">शाळेची विशेष कामगिरी</h2>
+                    ${achievements.slice(0, 3).map(a => `<div class="p-3 bg-indigo-50/50 rounded-xl border"><div class="font-bold">${a.title}</div><div class="text-sm text-slate-600">${a.desc}</div>${renderPhotoGrid(a.photos)}</div>`).join('')}
+                </div>` : ''}
+                <div class="text-center text-xs text-slate-500 pt-4">वेबसाइट संकलन नाव - <strong class="text-slate-700">RAMESHWAR BABU SHRIRAME</strong></div>
+            `;
+        }
+
+        async function uploadPersonPhoto(idx, input) {
+            const photos = await readFilesAsDataURLs(input);
+            if (!photos.length) return;
+            const people = getData('people', DEFAULT_PEOPLE);
+            people[idx].photo = photos[0];
+            setData('people', people);
+            showToast('फोटो जतन केला!');
+            switchTab(currentTab);
+        }
+
+        // ======================== BONAFIDE TAB (ADMIN) ========================
+        function renderBonafideTab(el) {
+            const requests = getData('bonafide_requests', []);
+            const students = getData('students', []);
+            const today = new Date().toISOString().split('T')[0];
+
+            el.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+                    <!-- Incoming Requests from Public Screen -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                        <h2 class="font-bold text-lg text-indigo-900"><i class="fa-solid fa-inbox mr-2 text-amber-500"></i>आलेले बोनाफाईड अर्ज (${requests.length})</h2>
+                        <div class="space-y-2.5 max-h-[420px] overflow-y-auto">
+                            ${requests.map((r, i) => `
+                                <div class="p-3 rounded-xl bg-slate-50 border space-y-2">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <div class="font-bold text-indigo-900">${r.name}</div>
+                                            <div class="text-xs text-slate-600">${r.cls} | जन्मतारीख: ${r.dob || '-'} | GR: ${r.gr || '-'}</div>
+                                            <div class="text-xs text-slate-500">कारण: ${r.reason} | मो.: ${r.phone}</div>
+                                        </div>
+                                        <button onclick="deleteItem('bonafide_requests', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="fillBonafideFromRequest(${i})" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">
+                                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>ऑटो बोनाफाईड तयार करा
+                                        </button>
+                                        <a href="https://wa.me/91${(r.phone || '').replace(/\D/g,'')}?text=${encodeURIComponent('नमस्कार, तुमचा ' + r.name + ' (' + r.cls + ') यांचा बोनाफाईड प्रमाणपत्र अर्ज मंजूर झाला असून प्रमाणपत्र तयार आहे. शाळेतून घेऊन जावे.')}" target="_blank" class="bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold">
+                                            <i class="fa-brands fa-whatsapp mr-1"></i>पालकांना कळवा
+                                        </a>
+                                    </div>
+                                </div>
+                            `).join('') || `<p class="text-sm text-slate-400 text-center py-6">अजून कोणताही ऑनलाईन बोनाफाईड अर्ज आलेला नाही.</p>`}
+                        </div>
+                    </div>
+
+                    <!-- Auto Bonafide Generator Form -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                        <h2 class="font-bold text-lg text-emerald-800"><i class="fa-solid fa-file-signature mr-2"></i>ऑटो बोनाफाईड जनरेटर</h2>
+                        ${students.length ? `
+                            <div>
+                                <label class="text-xs font-bold text-slate-600">विद्यार्थी यादीतून निवडा (पर्यायी):</label>
+                                <select onchange="fillBonafideFromStudent(this.value)" class="w-full border rounded-xl p-2 text-sm bg-emerald-50">
+                                    <option value="">-- विद्यार्थी निवडा --</option>
+                                    ${students.map((s, idx) => `<option value="${idx}">${s.name} (${s.cls})</option>`).join('')}
+                                </select>
+                            </div>
+                        ` : ''}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input id="bf-out-no" type="text" placeholder="जावक क्र. / अ.क्र. (उदा. 01/2026)" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-date" type="date" value="${today}" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-name" type="text" placeholder="विद्यार्थ्याचे पूर्ण नाव" class="border rounded-xl p-2.5 text-sm sm:col-span-2">
+                            <input id="bf-class" type="text" placeholder="इयत्ता (उदा. इयत्ता ५ वी)" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-year" type="text" value="२०२६-२०२७" placeholder="शैक्षणिक वर्ष" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-dob" type="date" placeholder="जन्मतारीख" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-gr" type="text" placeholder="जनरल रजि. क्र. (GR No.)" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-caste" type="text" placeholder="जात / प्रवर्ग" class="border rounded-xl p-2.5 text-sm">
+                            <input id="bf-reason" type="text" placeholder="देण्याचे कारण" class="border rounded-xl p-2.5 text-sm">
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button onclick="generateBonafidePreview()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl font-bold text-sm">
+                                <i class="fa-solid fa-eye mr-1"></i>प्रमाणपत्र तयार करा
+                            </button>
+                            <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm">
+                                <i class="fa-solid fa-print mr-1"></i>प्रिंट / PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Printable Bonafide Certificate Preview -->
+                <div id="bonafide-print-area" class="bg-white p-8 sm:p-10 rounded-2xl border-4 border-double border-indigo-900 shadow-md max-w-3xl mx-auto space-y-6">
+                    <div class="text-center border-b-2 border-indigo-900 pb-4 space-y-1">
+                        <div class="text-xs font-bold text-slate-600">जिल्हा परिषद सिंधुदुर्ग | पंचायत समिती देवगड</div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-indigo-900">जिल्हा परिषद पूर्ण प्राथमिक शाळा मणचे नं १</h1>
+                        <div class="text-sm font-semibold text-slate-700">ता. देवगड, जि. सिंधुदुर्ग | केंद्र: मणचे | पिन: ४१६८११</div>
+                        <div class="text-xs font-bold text-indigo-800">UDISE क्र.: 27330104001 &nbsp;|&nbsp; स्थापना: १९२५</div>
+                    </div>
+
+                    <div class="flex justify-between text-sm font-bold text-slate-800">
+                        <div>जावक क्र.: <span id="prev-bf-no" class="underline decoration-dotted">________</span></div>
+                        <div>दिनांक: <span id="prev-bf-date" class="underline decoration-dotted">${today}</span></div>
+                    </div>
+
+                    <div class="text-center py-2">
+                        <span class="inline-block border-2 border-indigo-900 px-8 py-1.5 rounded-full text-xl font-extrabold text-indigo-900 tracking-wide">
+                            बोनाफाईड प्रमाणपत्र
+                        </span>
+                    </div>
+
+                    <div class="text-base sm:text-lg leading-loose text-justify text-slate-900 space-y-4">
+                        <p>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;दाखला देण्यात येतो की, कुमार / कुमारी
+                            <strong id="prev-bf-name" class="underline decoration-dotted px-2">____________________________</strong>
+                            हा / ही या शाळेचा / शाळेची सन <strong id="prev-bf-year" class="px-1">२०२६-२०२७</strong> या शैक्षणिक वर्षात
+                            <strong id="prev-bf-class" class="underline decoration-dotted px-2">____________</strong>
+                            मध्ये शिकत असलेला / असलेली नियमित विद्यार्थी / विद्यार्थिनी आहे.
+                        </p>
+                        <p>
+                            शाळेच्या जनरल रजिस्टरनुसार त्याचा / तिचा रजि. क्र.
+                            <strong id="prev-bf-gr" class="underline decoration-dotted px-2">________</strong>,
+                            जन्मतारीख <strong id="prev-bf-dob" class="underline decoration-dotted px-2">____________</strong>
+                            आणि जात/प्रवर्ग <strong id="prev-bf-caste" class="underline decoration-dotted px-2">____________</strong>
+                            अशी नोंद आहे. तसेच सदर विद्यार्थी / विद्यार्थिनीची वर्तणूक चांगली आहे.
+                        </p>
+                        <p>
+                            सदर दाखला <strong id="prev-bf-reason" class="underline decoration-dotted px-2">________________</strong>
+                            या कामासाठी मागणीनुसार देण्यात येत आहे.
+                        </p>
+                    </div>
+
+                    <div class="pt-12 flex justify-between items-end text-sm font-bold text-slate-800">
+                        <div>शाळेचा शिक्का</div>
+                        <div class="text-center">
+                            <div>______________________</div>
+                            <div class="mt-1">प्रभारी मुख्याध्यापक</div>
+                            <div class="text-xs font-semibold text-slate-600">जि. प. पू. प्रा. शाळा मणचे नं १</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function fillBonafideFromRequest(idx) {
+            const r = getData('bonafide_requests', [])[idx];
+            if (!r) return;
+            document.getElementById('bf-name').value = r.name || '';
+            document.getElementById('bf-class').value = r.cls || '';
+            document.getElementById('bf-dob').value = r.dob || '';
+            document.getElementById('bf-gr').value = r.gr || '';
+            document.getElementById('bf-caste').value = r.caste || '';
+            document.getElementById('bf-reason').value = r.reason || '';
+            generateBonafidePreview();
+            showToast('अर्जातील माहिती बोनाफाईडमध्ये भरली!');
+        }
+
+        function fillBonafideFromStudent(idx) {
+            if (idx === '') return;
+            const s = getData('students', [])[idx];
+            if (!s) return;
+            document.getElementById('bf-name').value = s.name || '';
+            document.getElementById('bf-class').value = s.cls || '';
+            generateBonafidePreview();
+        }
+
+        function generateBonafidePreview() {
+            const val = (id, fb) => document.getElementById(id)?.value.trim() || fb;
+            document.getElementById('prev-bf-no').textContent = val('bf-out-no', '________');
+            document.getElementById('prev-bf-date').textContent = val('bf-date', '________');
+            document.getElementById('prev-bf-name').textContent = val('bf-name', '____________________________');
+            document.getElementById('prev-bf-class').textContent = val('bf-class', '____________');
+            document.getElementById('prev-bf-year').textContent = val('bf-year', '२०२६-२०२७');
+            document.getElementById('prev-bf-dob').textContent = val('bf-dob', '____________');
+            document.getElementById('prev-bf-gr').textContent = val('bf-gr', '________');
+            document.getElementById('prev-bf-caste').textContent = val('bf-caste', '____________');
+            document.getElementById('prev-bf-reason').textContent = val('bf-reason', '________________');
+            document.getElementById('bonafide-print-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Public Bonafide Submit
+        function submitPublicBonafide(e) {
+            e.preventDefault();
+            const req = {
+                name: document.getElementById('pub-bf-name').value.trim(),
+                cls: document.getElementById('pub-bf-class').value,
+                dob: document.getElementById('pub-bf-dob').value,
+                gr: document.getElementById('pub-bf-gr').value.trim(),
+                caste: document.getElementById('pub-bf-caste').value.trim(),
+                phone: document.getElementById('pub-bf-phone').value.trim(),
+                reason: document.getElementById('pub-bf-reason').value.trim(),
+                date: new Date().toLocaleDateString('mr-IN')
+            };
+            const items = getData('bonafide_requests', []);
+            items.unshift(req);
+            setData('bonafide_requests', items);
+            closeModal('public-bonafide-modal');
+            e.target.reset();
+            showToast('बोनाफाईड अर्ज यशस्वीरित्या पाठवला!');
+
+            const waMsg = `नमस्कार सर, मला बोनाफाईड प्रमाणपत्र हवे आहे.\nनाव: ${req.name}\nइयत्ता: ${req.cls}\nजन्मतारीख: ${req.dob}\nGR क्र.: ${req.gr || '-'}\nकारण: ${req.reason}\nमोबाईल: ${req.phone}`;
+            window.open(`https://wa.me/917588087168?text=${encodeURIComponent(waMsg)}`, '_blank');
+        }
+
+        // Students Tab (विद्यार्थी माहिती)
+        function renderStudentsTab(el) {
+            const items = getData('students', []);
+            el.innerHTML = `
+                <form onsubmit="saveStudent(event)" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-bold text-lg text-indigo-900"><i class="fa-solid fa-user-graduate mr-2"></i>विद्यार्थी माहिती जोडा</h2>
+                        <label class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-excel"></i> Excel / CSV अपलोड करा
+                            <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importStudentsExcel(this)">
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input id="stu-name" type="text" placeholder="विद्यार्थ्याचे पूर्ण नाव" class="border rounded-xl p-2.5 text-sm" required>
+                        <select id="stu-class" class="border rounded-xl p-2.5 text-sm">
+                            ${CLASS_LIST.map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                        <input id="stu-roll" type="text" placeholder="हजेरी क्रमांक" class="border rounded-xl p-2.5 text-sm">
+                        <input id="stu-phone" type="tel" placeholder="पालक मोबाईल क्रमांक" class="border rounded-xl p-2.5 text-sm">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">विद्यार्थी जतन करा</button>
+                        ${items.length ? `<button type="button" onclick="clearAllStudents()" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-4 py-2 rounded-xl text-xs font-bold">सर्व हटवा</button>` : ''}
+                    </div>
+                </form>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-3">हजेरी क्र.</th>
+                                <th class="p-3">विद्यार्थ्याचे नाव</th>
+                                <th class="p-3">इयत्ता</th>
+                                <th class="p-3">पालक मोबाईल</th>
+                                <th class="p-3"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${items.map((s, i) => `
+                                <tr class="border-t">
+                                    <td class="p-3">${s.roll || '-'}</td>
+                                    <td class="p-3 font-semibold">${s.name}</td>
+                                    <td class="p-3">${s.cls}</td>
+                                    <td class="p-3">${s.phone || '-'}</td>
+                                    <td class="p-3 text-right"><button onclick="deleteItem('students', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></td>
+                                </tr>
+                            `).join('') || `<tr><td colspan="5" class="p-4 text-center text-slate-400">अजून कोणताही विद्यार्थी जोडलेला नाही.</td></tr>`}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function saveStudent(e) {
+            e.preventDefault();
+            const items = getData('students', []);
+            items.unshift({
+                name: document.getElementById('stu-name').value.trim(),
+                cls: document.getElementById('stu-class').value,
+                roll: document.getElementById('stu-roll').value.trim(),
+                phone: document.getElementById('stu-phone').value.trim()
+            });
+            setData('students', items);
+            showToast('विद्यार्थी माहिती जतन केली!');
+            switchTab('students');
+        }
+
+        function importStudentsExcel(input) {
+            const file = input?.files?.[0];
+            if (!file) return;
+            if (typeof XLSX === 'undefined') {
+                showToast('Excel वाचक लोड झाले नाही. कृपया इंटरनेट तपासा.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
+                    const sheet = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+                    if (!rows.length) {
+                        showToast('फाईलमध्ये कोणतीही माहिती आढळली नाही.');
+                        return;
+                    }
+                    const items = getData('students', []);
+                    let added = 0;
+                    rows.forEach(r => {
+                        const keys = Object.keys(r);
+                        const findVal = (patterns) => {
+                            const k = keys.find(key => patterns.some(p => key.toLowerCase().includes(p)));
+                            return k ? String(r[k]).trim() : '';
+                        };
+                        const name = findVal(['student name', 'name of student', 'student_name', 'full name', 'name', 'नाव']) || String(Object.values(r)[0] || '').trim();
+                        if (!name || name.toLowerCase().includes('total')) return;
+                        const cls = findVal(['class', 'grade', 'std', 'इयत्ता', 'वर्ग']);
+                        const roll = findVal(['roll', 'sr', 'serial', 'id', 'हजेरी', 'क्र']);
+                        const phone = findVal(['mobile', 'phone', 'contact', 'मोबाईल']);
+                        items.push({
+                            name,
+                            cls: cls ? (cls.includes('इयत्ता') ? cls : 'इयत्ता ' + cls) : 'इयत्ता 1',
+                            roll,
+                            phone
+                        });
+                        added++;
+                    });
+                    setData('students', items);
+                    showToast(`${added} विद्यार्थ्यांची माहिती यशस्वीरित्या अपलोड केली!`);
+                    switchTab('students');
+                } catch (err) {
+                    showToast('फाईल वाचताना त्रुटी आली. कृपया योग्य Excel/CSV फाईल निवडा.');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function clearAllStudents() {
+            setData('students', []);
+            showToast('सर्व विद्यार्थी माहिती हटवली!');
+            switchTab('students');
+        }
+
+        // Generic Entry Tab
+        function renderGenericEntryTab(el, key) {
+            const tab = TABS.find(t => t.id === key);
+            const items = getData(key, []);
+            el.innerHTML = `
+                <form onsubmit="saveGenericEntry(event, '${key}')" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900"><i class="fa-solid ${tab.icon} mr-2"></i>${tab.label} जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="gen-title" type="text" placeholder="शीर्षक / नाव" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="gen-date" type="date" class="border rounded-xl p-2.5 text-sm">
+                    </div>
+                    <textarea id="gen-desc" rows="3" placeholder="सविस्तर माहिती लिहा..." class="w-full border rounded-xl p-2.5 text-sm"></textarea>
+                    <input id="gen-files" type="file" accept="image/*" multiple class="w-full text-xs">
+                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">जतन करा</button>
+                </form>
+                <div class="space-y-3">
+                    ${items.map((it, i) => `
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <h3 class="font-bold text-indigo-900">${it.title}</h3>
+                                    ${it.date ? `<div class="text-xs text-slate-500">${it.date}</div>` : ''}
+                                </div>
+                                <button onclick="deleteItem('${key}', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            ${it.desc ? `<p class="text-sm text-slate-700 whitespace-pre-line">${it.desc}</p>` : ''}
+                            ${renderPhotoGrid(it.photos)}
+                        </div>
+                    `).join('') || `<div class="bg-white p-4 rounded-2xl border text-center text-sm text-slate-400">अजून कोणतीही नोंद केलेली नाही.</div>`}
+                </div>
+            `;
+        }
+
+        async function saveGenericEntry(e, key) {
+            e.preventDefault();
+            const photos = await readFilesAsDataURLs(document.getElementById('gen-files'));
+            const items = getData(key, []);
+            items.unshift({
+                title: document.getElementById('gen-title').value.trim(),
+                date: document.getElementById('gen-date').value,
+                desc: document.getElementById('gen-desc').value.trim(),
+                photos
+            });
+            setData(key, items);
+            showToast('माहिती जतन केली!');
+            switchTab(key);
+        }
+
+        function deleteItem(key, idx) {
+            const items = getData(key, []);
+            items.splice(idx, 1);
+            setData(key, items);
+            showToast('नोंद हटवली!');
+            switchTab(currentTab);
+        }
+
+        // ======================== RESULTS TAB (CLASS-WISE GROUPING) ========================
+        function filterAdminResults(cls) {
+            selectedAdminResultClass = cls;
+            renderResultsTab(document.getElementById('tab-content'));
+        }
+
+        function renderResultsTab(el) {
+            const items = getData('results', []);
+            const classesToShow = selectedAdminResultClass === 'सर्व' ? CLASS_LIST : [selectedAdminResultClass];
+
+            const classGroupsHtml = classesToShow.map(cls => {
+                // Keep original indices so deleteItem removes the exact record
+                const clsItems = items.map((r, idx) => ({ ...r, _idx: idx })).filter(r => r.cls === cls);
+                if (selectedAdminResultClass === 'सर्व' && clsItems.length === 0) return '';
+                const passCount = clsItems.filter(r => r.status === 'पास').length;
+                const failCount = clsItems.length - passCount;
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+                        <div class="bg-indigo-50 px-4 py-2.5 border-b flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="font-bold text-indigo-900 text-base"><i class="fa-solid fa-graduation-cap mr-1.5"></i>${cls}</h3>
+                            <div class="flex gap-2 text-xs font-bold">
+                                <span class="bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">एकूण: ${clsItems.length}</span>
+                                <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">पास: ${passCount}</span>
+                                ${failCount > 0 ? `<span class="bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full">नापास: ${failCount}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50 text-slate-600 text-xs">
+                                    <tr>
+                                        <th class="p-3">अ.क्र.</th>
+                                        <th class="p-3">विद्यार्थ्याचे नाव</th>
+                                        <th class="p-3">गुण</th>
+                                        <th class="p-3">टक्केवारी</th>
+                                        <th class="p-3">स्थिती</th>
+                                        <th class="p-3"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${clsItems.map((r, i) => `
+                                        <tr class="border-t">
+                                            <td class="p-3 text-slate-500">${i + 1}</td>
+                                            <td class="p-3 font-semibold">${r.name}</td>
+                                            <td class="p-3">${r.obt}/${r.total}</td>
+                                            <td class="p-3 font-bold">${r.pct}%</td>
+                                            <td class="p-3 font-bold ${r.status==='पास'?'text-emerald-600':'text-red-600'}">${r.status}</td>
+                                            <td class="p-3 text-right"><button onclick="deleteItem('results', ${r._idx})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></td>
+                                        </tr>
+                                    `).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">या वर्गाचा कोणताही निकाल जोडलेला नाही.</td></tr>`}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            el.innerHTML = `
+                <form onsubmit="saveResult(event)" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-red-700"><i class="fa-solid fa-square-poll-vertical mr-2"></i>परीक्षा निकाल जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input id="res-name" type="text" placeholder="विद्यार्थ्याचे नाव" class="border rounded-xl p-2.5 text-sm" required>
+                        <select id="res-class" class="border rounded-xl p-2.5 text-sm">
+                            ${CLASS_LIST.map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                        <input id="res-total" type="number" min="1" placeholder="एकूण गुण" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="res-obt" type="number" min="0" placeholder="प्राप्त गुण" class="border rounded-xl p-2.5 text-sm" required>
+                    </div>
+                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl text-sm font-bold">निकाल जतन करा</button>
+                </form>
+
+                <!-- Class-wise Filter Pills -->
+                <div class="bg-white p-3.5 rounded-2xl shadow-sm border flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-500 mr-1"><i class="fa-solid fa-filter mr-1"></i>वर्ग निवडा:</span>
+                    ${['सर्व', ...CLASS_LIST].map(cls => `
+                        <button onclick="filterAdminResults('${cls}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${selectedAdminResultClass === cls ? 'bg-red-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-red-50'}">
+                            ${cls}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <!-- Grouped Results Tables -->
+                <div class="space-y-4">
+                    ${classGroupsHtml || `<div class="bg-white p-6 rounded-2xl border text-center text-sm text-slate-400">अजून कोणताही निकाल जोडलेला नाही.</div>`}
+                </div>
+            `;
+        }
+
+        function saveResult(e) {
+            e.preventDefault();
+            const total = parseFloat(document.getElementById('res-total').value);
+            const obt = parseFloat(document.getElementById('res-obt').value);
+            if (!total || total <= 0) {
+                showToast('कृपया योग्य एकूण गुण टाका.');
+                return;
+            }
+            const pct = ((obt / total) * 100).toFixed(2);
+            const status = pct >= 35 ? 'पास' : 'नापास';
+            const cls = document.getElementById('res-class').value;
+            const items = getData('results', []);
+            items.unshift({ name: document.getElementById('res-name').value.trim(), cls, total, obt, pct, status });
+            setData('results', items);
+            showToast(`${cls} चा निकाल जतन केला!`);
+            switchTab('results');
+        }
+
+        function renderWhatsAppTab(el, key) {
+            const tab = TABS.find(t => t.id === key);
+            const items = getData(key, []);
+            el.innerHTML = `
+                <form onsubmit="saveWhatsAppEntry(event, '${key}')" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">${tab.label}</h2>
+                    <input id="wa-title" type="text" placeholder="विषय / वर्ग" class="w-full border rounded-xl p-2.5 text-sm" required>
+                    <input id="wa-phone" type="tel" placeholder="व्हॉट्सॲप नंबर (ऐच्छिक)" class="w-full border rounded-xl p-2.5 text-sm">
+                    <textarea id="wa-text" rows="3" placeholder="संदेश / गृहपाठ लिहा..." class="w-full border rounded-xl p-2.5 text-sm" required></textarea>
+                    <button type="submit" class="bg-emerald-600 text-white px-5 py-2 rounded-xl text-sm font-bold">जतन करा</button>
+                </form>
+                <div class="space-y-3">
+                    ${items.map((it, i) => `
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border flex flex-col gap-2">
+                            <div class="flex justify-between"><h3 class="font-bold">${it.title}</h3><button onclick="deleteItem('${key}', ${i})" class="text-red-500"><i class="fa-solid fa-trash"></i></button></div>
+                            <p class="text-sm text-slate-600 whitespace-pre-line">${it.text}</p>
+                            <a href="https://wa.me/${it.phone ? '91' + it.phone.replace(/\D/g,'') : ''}?text=${encodeURIComponent(it.title + '\n' + it.text)}" target="_blank" class="self-start bg-green-600 text-white text-xs px-4 py-1.5 rounded-lg font-bold">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>व्हॉट्सॲपवर पाठवा
+                            </a>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        function saveWhatsAppEntry(e, key) {
+            e.preventDefault();
+            const items = getData(key, []);
+            items.unshift({ title: document.getElementById('wa-title').value, phone: document.getElementById('wa-phone').value, text: document.getElementById('wa-text').value });
+            setData(key, items);
+            showToast('जतन केले!');
+            switchTab(key);
+        }
+
+        function renderContactsTab(el) {
+            const items = getData('contacts', []);
+            el.innerHTML = `
+                <form onsubmit="saveContact(event)" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">पालक संपर्क जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input id="c-name" type="text" placeholder="पालक / विद्यार्थ्याचे नाव" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="c-class" type="text" placeholder="इयत्ता" class="border rounded-xl p-2.5 text-sm">
+                        <input id="c-phone" type="tel" placeholder="व्हॉट्सॲप नंबर" class="border rounded-xl p-2.5 text-sm" required>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">संपर्क जतन करा</button>
+                </form>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${items.map((c, i) => `
+                        <div class="bg-white p-4 rounded-2xl border flex justify-between items-center">
+                            <div><div class="font-bold">${c.name}</div><div class="text-xs text-slate-500">${c.cls || ''} | ${c.phone}</div></div>
+                            <div class="flex gap-2">
+                                <a href="https://wa.me/91${c.phone.replace(/\D/g,'')}" target="_blank" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-brands fa-whatsapp"></i></a>
+                                <button onclick="deleteItem('contacts', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        function saveContact(e) {
+            e.preventDefault();
+            const items = getData('contacts', []);
+            items.unshift({ name: document.getElementById('c-name').value, cls: document.getElementById('c-class').value, phone: document.getElementById('c-phone').value });
+            setData('contacts', items);
+            switchTab('contacts');
+        }
+
+        function renderSuggestionsTab(el) {
+            const items = getData('suggestions', []);
+            el.innerHTML = `<div class="space-y-3">
+                <h2 class="font-bold text-lg text-amber-800">पालक सूचना व उत्तरे</h2>
+                ${items.map((s, i) => `
+                    <div class="bg-white p-4 rounded-2xl border space-y-2">
+                        <div class="flex justify-between"><b>${s.name} (${s.cls || '-'})</b><button onclick="deleteItem('suggestions', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>
+                        <div class="text-xs text-slate-500">मोबाईल: ${s.phone}</div>
+                        <p class="text-sm">${s.text}</p>
+                        ${s.reply ? `<div class="bg-emerald-50 p-2 rounded-lg text-sm text-emerald-800"><b>उत्तर:</b> ${s.reply}</div>` : ''}
+                        <div class="flex gap-2">
+                            <input id="rep-${i}" type="text" placeholder="उत्तर लिहा..." class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
+                            <button onclick="replySuggestion(${i})" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold">उत्तर द्या</button>
+                        </div>
+                    </div>
+                `).join('') || `<p class="text-sm text-slate-400">कोणतीही सूचना नाही.</p>`}
+            </div>`;
+        }
+        function replySuggestion(i) {
+            const items = getData('suggestions', []);
+            items[i].reply = document.getElementById('rep-' + i).value;
+            setData('suggestions', items);
+            showToast('उत्तर जतन केले!');
+            switchTab('suggestions');
+        }
+
+        function renderDocumentsTab(el) {
+            const items = getData('documents', []);
+            el.innerHTML = `<div class="space-y-3">
+                <h2 class="font-bold text-lg text-rose-800">आलेले अर्ज / कागदपत्रे</h2>
+                ${items.map((d, i) => `
+                    <div class="bg-white p-4 rounded-2xl border space-y-2">
+                        <div class="flex justify-between"><b>${d.subject}</b><button onclick="deleteItem('documents', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>
+                        <div class="text-xs text-slate-500">${d.name} | ${d.phone}</div>
+                        <p class="text-sm">${d.note || ''}</p>
+                        ${renderPhotoGrid(d.photos)}
+                        ${d.reply ? `<div class="bg-indigo-50 p-2 rounded-lg text-sm text-indigo-900"><b>उत्तर:</b> ${d.reply}</div>` : ''}
+                        <div class="flex gap-2">
+                            <input id="doc-rep-${i}" type="text" placeholder="उत्तर लिहा..." class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
+                            <button onclick="replyDoc(${i})" class="bg-rose-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold">उत्तर द्या</button>
+                        </div>
+                    </div>
+                `).join('') || `<p class="text-sm text-slate-400">अजून कोणतेही कागदपत्र आलेले नाही.</p>`}
+            </div>`;
+        }
+        function replyDoc(i) {
+            const items = getData('documents', []);
+            items[i].reply = document.getElementById('doc-rep-' + i).value;
+            setData('documents', items);
+            showToast('उत्तर जतन केले!');
+            switchTab('documents');
+        }
+
+        function renderFundTab(el) {
+            const f = getData('fund', { bank: '', holder: '', acc: '', ifsc: '', upi: '' });
+            el.innerHTML = `
+                <form onsubmit="saveFund(event)" class="bg-white p-5 rounded-2xl border space-y-3 max-w-xl">
+                    <h2 class="font-bold text-lg text-purple-800">शाळा मदत निधी माहिती</h2>
+                    <input id="f-bank" value="${f.bank}" placeholder="बँकेचे नाव" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-holder" value="${f.holder}" placeholder="खातेदाराचे नाव" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-acc" value="${f.acc}" placeholder="खाते क्रमांक" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-ifsc" value="${f.ifsc}" placeholder="IFSC कोड" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-upi" value="${f.upi}" placeholder="UPI ID (उदा. school@upi)" class="w-full border rounded-xl p-2.5 text-sm">
+                    <button type="submit" class="bg-purple-600 text-white px-5 py-2 rounded-xl text-sm font-bold">माहिती जतन करा</button>
+                </form>
+            `;
+        }
+        function saveFund(e) {
+            e.preventDefault();
+            setData('fund', {
+                bank: document.getElementById('f-bank').value,
+                holder: document.getElementById('f-holder').value,
+                acc: document.getElementById('f-acc').value,
+                ifsc: document.getElementById('f-ifsc').value,
+                upi: document.getElementById('f-upi').value
+            });
+            showToast('मदत निधी माहिती जतन झाली!');
+        }
+
+        function renderSocialTab(el) {
+            const items = getData('social', []);
+            el.innerHTML = `
+                <form onsubmit="saveSocial(event)" class="bg-white p-5 rounded-2xl border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">सोशल मीडिया लिंक जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <select id="soc-platform" class="border rounded-xl p-2.5 text-sm">
+                            <option value="Facebook">Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="YouTube">YouTube</option>
+                        </select>
+                        <input id="soc-title" type="text" placeholder="शीर्षक" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="soc-url" type="url" placeholder="https://..." class="border rounded-xl p-2.5 text-sm" required>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">लिंक जोडा</button>
+                </form>
+                <div class="space-y-2">
+                    ${items.map((s, i) => `<div class="bg-white p-3 rounded-xl border flex justify-between items-center"><div><b>${s.platform}:</b> <a href="${s.url}" target="_blank" class="text-indigo-600 underline">${s.title}</a></div><button onclick="deleteItem('social', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>`).join('')}
+                </div>
+            `;
+        }
+        function saveSocial(e) {
+            e.preventDefault();
+            const items = getData('social', []);
+            items.unshift({ platform: document.getElementById('soc-platform').value, title: document.getElementById('soc-title').value, url: document.getElementById('soc-url').value });
+            setData('social', items);
+            switchTab('social');
+        }
+
+        // ======================== PUBLIC RESULTS (CLASS-WISE) ========================
+        function filterPublicResults(cls) {
+            selectedPublicResultClass = cls;
+            renderPublicResultsModal();
+        }
+
+        function renderPublicResultsModal() {
+            const items = getData('results', []);
+            document.getElementById('public-results-filters').innerHTML = ['सर्व', ...CLASS_LIST].map(cls => `
+                <button onclick="filterPublicResults('${cls}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${selectedPublicResultClass === cls ? 'bg-red-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-red-50'}">
+                    ${cls}
+                </button>
+            `).join('');
+
+            const classesToShow = selectedPublicResultClass === 'सर्व' ? CLASS_LIST : [selectedPublicResultClass];
+            const html = classesToShow.map(cls => {
+                const clsItems = items.filter(r => r.cls === cls);
+                if (selectedPublicResultClass === 'सर्व' && clsItems.length === 0) return '';
+                return `
+                    <div class="border rounded-xl overflow-hidden">
+                        <div class="bg-red-50 text-red-900 font-bold text-xs px-3 py-2 border-b flex justify-between items-center">
+                            <span>${cls}</span>
+                            <span class="bg-white px-2 py-0.5 rounded-full">विद्यार्थी: ${clsItems.length}</span>
+                        </div>
+                        <table class="w-full text-xs sm:text-sm text-left">
+                            <thead class="bg-slate-50">
+                                <tr><th class="p-2">अ.क्र.</th><th class="p-2">नाव</th><th class="p-2">गुण</th><th class="p-2">%</th><th class="p-2">स्थिती</th></tr>
+                            </thead>
+                            <tbody>
+                                ${clsItems.map((r, i) => `
+                                    <tr class="border-t">
+                                        <td class="p-2">${i + 1}</td>
+                                        <td class="p-2 font-semibold">${r.name}</td>
+                                        <td class="p-2">${r.obt}/${r.total}</td>
+                                        <td class="p-2 font-bold">${r.pct}%</td>
+                                        <td class="p-2 font-bold ${r.status==='पास'?'text-emerald-600':'text-red-600'}">${r.status}</td>
+                                    </tr>
+                                `).join('') || `<tr><td colspan="5" class="p-3 text-center text-slate-400">या वर्गाचा निकाल उपलब्ध नाही.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('public-results-content').innerHTML = html || '<p class="text-sm text-slate-500 text-center py-4">निकाल अजून जाहीर झालेला नाही.</p>';
+        }
+
+        function openPublicModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'public-board-modal') {
+                const items = getData('board', []);
+                document.getElementById('public-board-content').innerHTML = items.map(i => `<div class="p-3 bg-emerald-50 rounded-xl border"><div class="font-bold">${i.title}</div><p class="text-sm">${i.desc}</p>${renderPhotoGrid(i.photos)}</div>`).join('') || 'माहिती उपलब्ध नाही.';
+            } else if (id === 'public-plans-modal') {
+                const items = getData('plans', []);
+                document.getElementById('public-plans-content').innerHTML = items.map(i => `<div class="p-3 bg-sky-50 rounded-xl border"><div class="font-bold">${i.title} (${i.date || ''})</div><p class="text-sm">${i.desc}</p></div>`).join('') || 'माहिती उपलब्ध नाही.';
+            } else if (id === 'public-results-modal') {
+                selectedPublicResultClass = 'सर्व';
+                renderPublicResultsModal();
+            } else if (id === 'public-donation-modal') {
+                const f = getData('fund', {});
+                document.getElementById('public-donation-content').innerHTML = f.acc || f.upi ? `
+                    <p><b>बँक:</b> ${f.bank || '-'}</p>
+                    <p><b>खातेदार:</b> ${f.holder || '-'}</p>
+                    <p><b>खाते क्र.:</b> ${f.acc || '-'}</p>
+                    <p><b>IFSC:</b> ${f.ifsc || '-'}</p>
+                    <p><b>UPI ID:</b> ${f.upi || '-'}</p>
+                    ${f.upi ? `<a href="upi://pay?pa=${encodeURIComponent(f.upi)}&pn=School" class="block text-center bg-purple-600 text-white py-2 rounded-xl font-bold mt-2">UPI ने पैसे पाठवा</a>` : ''}
+                ` : 'अजून बँक माहिती जोडलेली नाही.';
+            }
+        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function submitPublicSuggestion(e) {
+            e.preventDefault();
+            const items = getData('suggestions', []);
+            items.unshift({ name: document.getElementById('pub-sug-name').value, phone: document.getElementById('pub-sug-phone').value, cls: document.getElementById('pub-sug-class').value, text: document.getElementById('pub-sug-text').value, reply: '' });
+            setData('suggestions', items);
+            closeModal('public-suggestion-modal');
+            e.target.reset();
+            showToast('तुमची सूचना शाळेकडे पाठवली आहे!');
+        }
+
+        async function submitPublicDocument(e) {
+            e.preventDefault();
+            const photos = await readFilesAsDataURLs(document.getElementById('pub-doc-files'));
+            const items = getData('documents', []);
+            items.unshift({ name: document.getElementById('pub-doc-name').value, phone: document.getElementById('pub-doc-phone').value, subject: document.getElementById('pub-doc-subject').value, note: document.getElementById('pub-doc-note').value, photos, reply: '' });
+            setData('documents', items);
+            closeModal('public-doc-modal');
+            e.target.reset();
+            showToast('तुमचे कागदपत्र पाठवले गेले!');
+        }
+
+        function renderPublicScreen() {
+            const people = getData('people', DEFAULT_PEOPLE);
+            document.getElementById('public-people-list').innerHTML = people.map(p => `
+                <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border">
+                    ${p.photo ? `<img src="${p.photo}" onclick="viewFullPhoto('${p.photo}')" class="w-10 h-10 rounded-full object-cover border cursor-pointer">` : `<div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-user text-sm"></i></div>`}
+                    <div>
+                        <div class="text-[11px] font-bold text-indigo-600">${p.role}</div>
+                        <div class="text-xs font-semibold">${p.name}</div>
+                        ${p.info ? `<div class="text-[10px] text-slate-500">${p.info}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            const social = getData('social', []);
+            document.getElementById('public-social-links').innerHTML = social.map(s => `
+                <a href="${s.url}" target="_blank" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200">${s.platform}: ${s.title}</a>
+            `).join('');
+        }
+
+        function downloadIndexHtml() {
+            const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "index.html";
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        window.onload = function () {
+            // Website open hotevach log out (public/login) screen disnyasathi
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+
+            const visits = (parseInt(localStorage.getItem('school_visits') || '0', 10) + 1);
+            localStorage.setItem('school_visits', visits);
+            document.getElementById('public-visitor-count').textContent = visits;
+            renderPublicScreen();
+        };
+    </script>
+</body>
+</html>
