@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शाळा व्यवस्थापन प्रणाली</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Attractive Marathi Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body, input, select, textarea, button {
+            font-family: 'Noto Sans Devanagari', sans-serif !important;
+        }
+        h1, h2, h3, h4, #page-title {
+            font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif !important;
+        }
+        p, td, th, span, label {
+            line-height: 1.65;
+        }
+        /* Blink animation for Exam Results tab */
+        @keyframes nikaalBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.04); }
+        }
+        .blink-nikaal {
+            animation: nikaalBlink 1.2s ease-in-out infinite;
+        }
+        /* Hide scrollbar on horizontal nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- ======================== PUBLIC / LOGIN SCREEN ======================== -->
+    <div id="login-screen" class="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-white to-blue-50">
+        <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-8 space-y-6">
+            <!-- Header & Suvichar -->
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-3xl shadow-md">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-indigo-900">शाळा व्यवस्थापन प्रणाली</h1>
+                <p class="text-sm text-indigo-600 font-semibold italic">“शिक्षण हेच सर्वोत्तम धन आहे; ज्ञानानेच जीवन उजळते.”</p>
+                <span class="inline-block bg-amber-400 text-amber-950 font-bold text-xs px-4 py-1 rounded-full shadow-sm">
+                    आजच प्रवेश निश्चित करा!
+                </span>
+            </div>
+
+            <!-- Login Form -->
+            <form onsubmit="handleLogin(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="login-user" type="text" placeholder="युझरनेम (उदा. admin)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" required>
+                    <input id="login-pass" type="password" placeholder="पासवर्ड (उदा. 1234)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl shadow transition">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i>लॉगिन करा
+                </button>
+                <p class="text-[11px] text-center text-slate-500">डेमो लॉगिन: युझरनेम <b>admin</b> | पासवर्ड <b>1234</b></p>
+            </form>
+
+            <!-- Public Quick Access Buttons (Outside Login) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <button onclick="openPublicModal('public-board-modal')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-chalkboard text-lg"></i>शाळा फलक
+                </button>
+                <button onclick="openPublicModal('public-plans-modal')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-calendar-days text-lg"></i>आगामी नियोजन
+                </button>
+                <button onclick="openPublicModal('public-results-modal')" class="blink-nikaal p-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-square-poll-vertical text-lg"></i>परीक्षा निकाल
+                </button>
+                <button onclick="openPublicModal('public-suggestion-modal')" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-comments text-lg"></i>पालक सूचना द्या
+                </button>
+                <button onclick="openPublicModal('public-donation-modal')" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-hand-holding-heart text-lg"></i>शाळा मदत निधी
+                </button>
+                <button onclick="openPublicModal('public-doc-modal')" class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold flex flex-col items-center gap-1">
+                    <i class="fa-solid fa-file-arrow-up text-lg"></i>कागदपत्र / अर्ज पाठवा
+                </button>
+            </div>
+
+            <!-- Public Social Media Links -->
+            <div id="public-social-links" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+
+            <!-- Public Officials & Teachers Section -->
+            <div class="border-t pt-4 space-y-3">
+                <h3 class="text-center font-bold text-indigo-900 text-sm">प्रमुख पदाधिकारी व शिक्षकवृंद</h3>
+                <div id="public-people-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Visitor Counter & Credit -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-3 border-t text-xs text-slate-500">
+                <div class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-eye mr-1"></i> एकूण भेटी: <span id="public-visitor-count">1</span>
+                </div>
+                <div>वेबसाइट संकलन नाव - <strong class="text-slate-700">RAMESHWAR BABU SHRIRAME</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== MAIN APP (AFTER LOGIN) ======================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+        <!-- Top Header -->
+        <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-school text-xl"></i>
+                    <h1 class="text-lg sm:text-xl font-bold">शाळा व्यवस्थापन प्रणाली</h1>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadIndexHtml()" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i><span class="hidden sm:inline">index.html</span>
+                    </button>
+                    <button onclick="handleLogout()" class="bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg text-xs font-semibold">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i>बाहेर पडा
+                    </button>
+                </div>
+            </div>
+            <!-- Scrollable Tab Navigation -->
+            <nav class="bg-indigo-800 px-2 py-1.5 overflow-x-auto no-scrollbar">
+                <div id="desktop-tabs" class="max-w-7xl mx-auto flex items-center gap-1.5 min-w-max text-xs font-semibold">
+                    <!-- Tabs rendered by JS -->
+                </div>
+            </nav>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 pb-24">
+            <div id="tab-content" class="space-y-6"></div>
+        </main>
+    </div>
+
+    <!-- ======================== FULL PHOTO VIEWER MODAL ======================== -->
+    <div id="photo-viewer-modal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
+        <img id="photo-viewer-img" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl">
+    </div>
+
+    <!-- ======================== PUBLIC MODALS ======================== -->
+    <div id="public-board-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 max-h-[85vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-emerald-800"><i class="fa-solid fa-chalkboard mr-2"></i>शाळा फलक</h3>
+                <button onclick="closeModal('public-board-modal')" class="text-slate-500 text-xl">&times;</button>
+            </div>
+            <div id="public-board-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <div id="public-plans-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 max-h-[85vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-sky-800"><i class="fa-solid fa-calendar-days mr-2"></i>आगामी नियोजन</h3>
+                <button onclick="closeModal('public-plans-modal')" class="text-slate-500 text-xl">&times;</button>
+            </div>
+            <div id="public-plans-content" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <div id="public-results-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 max-h-[85vh] overflow-y-auto space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-red-700"><i class="fa-solid fa-square-poll-vertical mr-2"></i>परीक्षा निकाल</h3>
+                <button onclick="closeModal('public-results-modal')" class="text-slate-500 text-xl">&times;</button>
+            </div>
+            <div id="public-results-content" class="overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <div id="public-suggestion-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+        <form onsubmit="submitPublicSuggestion(event)" class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-amber-800">पालक सूचना द्या</h3>
+                <button type="button" onclick="closeModal('public-suggestion-modal')" class="text-slate-500 text-xl">&times;</button>
+            </div>
+            <input id="pub-sug-name" type="text" placeholder="पालकाचे नाव" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-sug-phone" type="tel" placeholder="मोबाईल क्रमांक" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-sug-class" type="text" placeholder="विद्यार्थ्याची इयत्ता" class="w-full border rounded-xl p-2.5 text-sm">
+            <textarea id="pub-sug-text" rows="3" placeholder="आपली सूचना लिहा..." class="w-full border rounded-xl p-2.5 text-sm" required></textarea>
+            <button type="submit" class="w-full bg-amber-600 text-white py-2.5 rounded-xl font-bold">सूचना पाठवा</button>
+        </form>
+    </div>
+
+    <div id="public-donation-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-purple-800"><i class="fa-solid fa-hand-holding-heart mr-2"></i>शाळा मदत निधी</h3>
+                <button onclick="closeModal('public-donation-modal')" class="text-slate-500 text-xl">&times;</button>
+            </div>
+            <div id="public-donation-content" class="space-y-2 text-sm"></div>
+        </div>
+    </div>
+
+    <div id="public-doc-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+        <form onsubmit="submitPublicDocument(event)" class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-lg text-rose-800">कागदपत्र / अर्ज पाठवा</h3>
+                <button type="button" onclick="closeModal('public-doc-modal')" class="text-slate-500 text-xl">&times;</button>
+            </div>
+            <input id="pub-doc-name" type="text" placeholder="तुमचे नाव" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-doc-phone" type="tel" placeholder="मोबाईल क्रमांक" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <input id="pub-doc-subject" type="text" placeholder="विषय" class="w-full border rounded-xl p-2.5 text-sm" required>
+            <textarea id="pub-doc-note" rows="2" placeholder="तपशील..." class="w-full border rounded-xl p-2.5 text-sm"></textarea>
+            <input id="pub-doc-files" type="file" accept="image/*" multiple class="w-full text-xs">
+            <button type="submit" class="w-full bg-rose-600 text-white py-2.5 rounded-xl font-bold">पाठवा</button>
+        </form>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm shadow-xl"></div>
+
+    <!-- ======================== JAVASCRIPT LOGIC ======================== -->
+    <script>
+        const DEFAULT_PEOPLE = [
+            { id: 'coord', role: 'केंद्रसमन्वयक', name: 'मा. श्री. राधाकृष्ण दत्तात्रय नागरगोजे', photo: '' },
+            { id: 'smc', role: 'शाळा व्यवस्थापन समिती अध्यक्ष', name: 'मा. श्री. रमाकांत घाडी', photo: '' },
+            { id: 't1', role: 'शिक्षक', name: 'शिक्षक १', photo: '' },
+            { id: 't2', role: 'शिक्षक', name: 'शिक्षक २', photo: '' },
+            { id: 't3', role: 'शिक्षक', name: 'शिक्षक ३', photo: '' },
+            { id: 't4', role: 'शिक्षक', name: 'शिक्षक ४', photo: '' },
+            { id: 't5', role: 'शिक्षक', name: 'शिक्षक ५', photo: '' }
+        ];
+
+        const TABS = [
+            { id: 'dashboard', label: 'डॅशबोर्ड', icon: 'fa-house' },
+            { id: 'board', label: 'शाळा फलक', icon: 'fa-chalkboard' },
+            { id: 'plans', label: 'आगामी नियोजन', icon: 'fa-calendar-days' },
+            { id: 'timetable', label: 'परीक्षा वेळापत्रक', icon: 'fa-table' },
+            { id: 'results', label: 'निकाल', icon: 'fa-square-poll-vertical', blink: true },
+            { id: 'homework', label: 'घरचा अभ्यास', icon: 'fa-book-open' },
+            { id: 'messages', label: 'संदेश', icon: 'fa-paper-plane' },
+            { id: 'contacts', label: 'पालक संपर्क', icon: 'fa-address-book' },
+            { id: 'meetings', label: 'पालक सभा', icon: 'fa-users' },
+            { id: 'suggestions', label: 'पालक सूचना', icon: 'fa-comments' },
+            { id: 'sports', label: 'क्रीडा महोत्सव', icon: 'fa-trophy' },
+            { id: 'achievements', label: 'विशेष कामगिरी', icon: 'fa-award' },
+            { id: 'committees', label: 'विविध समित्या', icon: 'fa-sitemap' },
+            { id: 'documents', label: 'कागदपत्रे', icon: 'fa-folder-open' },
+            { id: 'fund', label: 'मदत निधी', icon: 'fa-hand-holding-heart' },
+            { id: 'survey', label: 'सर्वेक्षण', icon: 'fa-clipboard-list' },
+            { id: 'photos', label: 'फोटो', icon: 'fa-images' },
+            { id: 'social', label: 'सोशल मीडिया', icon: 'fa-share-nodes' }
+        ];
+
+        let currentTab = 'dashboard';
+
+        // Storage helpers
+        function getData(key, fallback = []) {
+            try { return JSON.parse(localStorage.getItem('school_' + key)) ?? fallback; }
+            catch { return fallback; }
+        }
+        function setData(key, val) {
+            try { localStorage.setItem('school_' + key, JSON.stringify(val)); }
+            catch { showToast('स्टोरेज पूर्ण झाले आहे! कृपया कमी आकाराचे फोटो वापरा.'); }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2800);
+        }
+
+        function viewFullPhoto(src) {
+            document.getElementById('photo-viewer-img').src = src;
+            document.getElementById('photo-viewer-modal').classList.remove('hidden');
+        }
+
+        async function readFilesAsDataURLs(inputEl) {
+            const files = Array.from(inputEl?.files || []);
+            return Promise.all(files.map(f => new Promise(res => {
+                const r = new FileReader();
+                r.onload = () => res(r.result);
+                r.readAsDataURL(f);
+            })));
+        }
+
+        function renderPhotoGrid(photos = []) {
+            if (!photos || !photos.length) return '';
+            return `<div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-2">
+                ${photos.map(src => `<img src="${src}" onclick="viewFullPhoto('${src}')" class="w-full h-20 object-cover rounded-lg cursor-pointer border hover:opacity-90">`).join('')}
+            </div>`;
+        }
+
+        // Login / Logout
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === 'admin' && p === '1234') {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                renderNav();
+                switchTab('dashboard');
+            } else {
+                showToast('चुकीचे युझरनेम किंवा पासवर्ड! (admin / 1234)');
+            }
+        }
+        function handleLogout() {
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            renderPublicScreen();
+        }
+
+        function renderNav() {
+            document.getElementById('desktop-tabs').innerHTML = TABS.map(t => `
+                <button onclick="switchTab('${t.id}')" class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition ${currentTab === t.id ? 'bg-white text-indigo-800 shadow' : 'text-indigo-100 hover:bg-indigo-700'} ${t.blink ? 'blink-nikaal !text-yellow-300' : ''}">
+                    <i class="fa-solid ${t.icon}"></i><span>${t.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function switchTab(id) {
+            currentTab = id;
+            renderNav();
+            const container = document.getElementById('tab-content');
+            if (id === 'dashboard') renderDashboard(container);
+            else if (id === 'results') renderResultsTab(container);
+            else if (id === 'suggestions') renderSuggestionsTab(container);
+            else if (id === 'fund') renderFundTab(container);
+            else if (id === 'social') renderSocialTab(container);
+            else if (id === 'documents') renderDocumentsTab(container);
+            else if (id === 'contacts') renderContactsTab(container);
+            else if (['homework', 'messages'].includes(id)) renderWhatsAppTab(container, id);
+            else renderGenericEntryTab(container, id);
+        }
+
+        // Dashboard
+        function renderDashboard(el) {
+            const people = getData('people', DEFAULT_PEOPLE);
+            const achievements = getData('achievements', []);
+            const visits = localStorage.getItem('school_visits') || '1';
+            el.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-3xl p-6 shadow-lg text-center space-y-2">
+                    <p class="text-lg sm:text-xl font-bold">“शिक्षण हेच सर्वोत्तम धन आहे; ज्ञानानेच जीवन उजळते.”</p>
+                    <span class="inline-block bg-amber-400 text-amber-950 font-bold text-xs px-4 py-1 rounded-full">आजच प्रवेश निश्चित करा</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+                        <div class="text-2xl font-bold text-indigo-700">${visits}</div>
+                        <div class="text-xs text-slate-500">वेबसाइट भेटी</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+                        <div class="text-2xl font-bold text-emerald-600">${getData('results').length}</div>
+                        <div class="text-xs text-slate-500">निकाल नोंदी</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+                        <div class="text-2xl font-bold text-amber-600">${getData('suggestions').length}</div>
+                        <div class="text-xs text-slate-500">पालक सूचना</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+                        <div class="text-2xl font-bold text-purple-600">${achievements.length}</div>
+                        <div class="text-xs text-slate-500">विशेष कामगिरी</div>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">प्रमुख पदाधिकारी व शिक्षक (फोटो अपलोड सुविधा)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${people.map((p, i) => `
+                            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border">
+                                <div class="flex items-center gap-3">
+                                    ${p.photo ? `<img src="${p.photo}" onclick="viewFullPhoto('${p.photo}')" class="w-12 h-12 rounded-full object-cover border cursor-pointer">` : `<div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-user"></i></div>`}
+                                    <div>
+                                        <div class="text-xs font-bold text-indigo-600">${p.role}</div>
+                                        <div class="font-semibold text-sm">${p.name}</div>
+                                    </div>
+                                </div>
+                                <label class="bg-indigo-600 text-white text-xs px-3 py-1.5 rounded-lg cursor-pointer hover:bg-indigo-700">
+                                    फोटो <input type="file" accept="image/*" class="hidden" onchange="uploadPersonPhoto(${i}, this)">
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ${achievements.length ? `<div class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">शाळेची विशेष कामगिरी</h2>
+                    ${achievements.slice(0, 3).map(a => `<div class="p-3 bg-indigo-50/50 rounded-xl border"><div class="font-bold">${a.title}</div><div class="text-sm text-slate-600">${a.desc}</div>${renderPhotoGrid(a.photos)}</div>`).join('')}
+                </div>` : ''}
+                <div class="text-center text-xs text-slate-500 pt-4">वेबसाइट संकलन नाव - <strong class="text-slate-700">RAMESHWAR BABU SHRIRAME</strong></div>
+            `;
+        }
+
+        async function uploadPersonPhoto(idx, input) {
+            const photos = await readFilesAsDataURLs(input);
+            if (!photos.length) return;
+            const people = getData('people', DEFAULT_PEOPLE);
+            people[idx].photo = photos[0];
+            setData('people', people);
+            showToast('फोटो जतन केला!');
+            renderDashboard(document.getElementById('tab-content'));
+        }
+
+        // Generic Entry Tab (Board, Plans, Timetable, Sports, Achievements, Committees, Survey, Photos, Meetings)
+        function renderGenericEntryTab(el, key) {
+            const tab = TABS.find(t => t.id === key);
+            const items = getData(key, []);
+            el.innerHTML = `
+                <form onsubmit="saveGenericEntry(event, '${key}')" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900"><i class="fa-solid ${tab.icon} mr-2"></i>${tab.label}</h2>
+                    <input id="gen-title" type="text" placeholder="शीर्षक / नाव" class="w-full border rounded-xl p-2.5 text-sm" required>
+                    <input id="gen-date" type="date" class="w-full border rounded-xl p-2.5 text-sm">
+                    <textarea id="gen-desc" rows="3" placeholder="सविस्तर माहिती / लेखन..." class="w-full border rounded-xl p-2.5 text-sm"></textarea>
+                    <label class="block text-xs font-semibold text-slate-600">फोटो जोडा (एकापेक्षा जास्त फोटो निवडू शकता):
+                        <input id="gen-photos" type="file" accept="image/*" multiple class="block w-full text-xs mt-1">
+                    </label>
+                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">जतन करा</button>
+                </form>
+                <div class="space-y-3">
+                    ${items.map((it, i) => `
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-indigo-900">${it.title}</h3>
+                                    ${it.date ? `<span class="text-xs text-slate-400">${it.date}</span>` : ''}
+                                </div>
+                                <button onclick="deleteItem('${key}', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <p class="text-sm text-slate-700 mt-1 whitespace-pre-line">${it.desc || ''}</p>
+                            ${renderPhotoGrid(it.photos)}
+                        </div>
+                    `).join('') || `<p class="text-center text-sm text-slate-400 py-6">अजून कोणत्याही नोंदी नाहीत.</p>`}
+                </div>
+            `;
+        }
+
+        async function saveGenericEntry(e, key) {
+            e.preventDefault();
+            const photos = await readFilesAsDataURLs(document.getElementById('gen-photos'));
+            const items = getData(key, []);
+            items.unshift({
+                title: document.getElementById('gen-title').value,
+                date: document.getElementById('gen-date').value,
+                desc: document.getElementById('gen-desc').value,
+                photos
+            });
+            setData(key, items);
+            showToast('माहिती यशस्वीरित्या जतन केली!');
+            switchTab(key);
+        }
+
+        function deleteItem(key, idx) {
+            const items = getData(key, []);
+            items.splice(idx, 1);
+            setData(key, items);
+            switchTab(currentTab);
+        }
+
+        // Exam Results Tab
+        function renderResultsTab(el) {
+            const items = getData('results', []);
+            el.innerHTML = `
+                <form onsubmit="saveResult(event)" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-red-700">परीक्षा निकाल जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input id="res-name" type="text" placeholder="विद्यार्थ्याचे नाव" class="border rounded-xl p-2.5 text-sm" required>
+                        <select id="res-class" class="border rounded-xl p-2.5 text-sm">
+                            ${[1,2,3,4,5,6,7].map(c => `<option value="इयत्ता ${c}">इयत्ता ${c}</option>`).join('')}
+                        </select>
+                        <input id="res-total" type="number" placeholder="एकूण गुण" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="res-obt" type="number" placeholder="प्राप्त गुण" class="border rounded-xl p-2.5 text-sm" required>
+                    </div>
+                    <button type="submit" class="bg-red-600 text-white px-5 py-2 rounded-xl text-sm font-bold">निकाल जतन करा</button>
+                </form>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100"><tr><th class="p-3">नाव</th><th class="p-3">वर्ग</th><th class="p-3">गुण</th><th class="p-3">%</th><th class="p-3">स्थिती</th><th class="p-3"></th></tr></thead>
+                        <tbody>
+                            ${items.map((r, i) => `<tr class="border-t"><td class="p-3">${r.name}</td><td class="p-3">${r.cls}</td><td class="p-3">${r.obt}/${r.total}</td><td class="p-3 font-bold">${r.pct}%</td><td class="p-3 font-bold ${r.status === 'पास' ? 'text-emerald-600' : 'text-red-600'}">${r.status}</td><td class="p-3"><button onclick="deleteItem('results', ${i})" class="text-red-500"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function saveResult(e) {
+            e.preventDefault();
+            const total = parseFloat(document.getElementById('res-total').value) || 100;
+            const obt = parseFloat(document.getElementById('res-obt').value) || 0;
+            const pct = ((obt / total) * 100).toFixed(2);
+            const status = pct >= 35 ? 'पास' : 'नापास';
+            const items = getData('results', []);
+            items.unshift({ name: document.getElementById('res-name').value, cls: document.getElementById('res-class').value, total, obt, pct, status });
+            setData('results', items);
+            showToast('निकाल जतन केला!');
+            switchTab('results');
+        }
+
+        // WhatsApp Tabs (Homework & Messages)
+        function renderWhatsAppTab(el, key) {
+            const tab = TABS.find(t => t.id === key);
+            const items = getData(key, []);
+            el.innerHTML = `
+                <form onsubmit="saveWhatsAppEntry(event, '${key}')" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">${tab.label}</h2>
+                    <input id="wa-title" type="text" placeholder="विषय / वर्ग" class="w-full border rounded-xl p-2.5 text-sm" required>
+                    <input id="wa-phone" type="tel" placeholder="व्हॉट्सॲप नंबर (ऐच्छिक)" class="w-full border rounded-xl p-2.5 text-sm">
+                    <textarea id="wa-text" rows="3" placeholder="संदेश / गृहपाठ लिहा..." class="w-full border rounded-xl p-2.5 text-sm" required></textarea>
+                    <button type="submit" class="bg-emerald-600 text-white px-5 py-2 rounded-xl text-sm font-bold">जतन करा</button>
+                </form>
+                <div class="space-y-3">
+                    ${items.map((it, i) => `
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border flex flex-col gap-2">
+                            <div class="flex justify-between"><h3 class="font-bold">${it.title}</h3><button onclick="deleteItem('${key}', ${i})" class="text-red-500"><i class="fa-solid fa-trash"></i></button></div>
+                            <p class="text-sm text-slate-600 whitespace-pre-line">${it.text}</p>
+                            <a href="https://wa.me/${it.phone ? '91' + it.phone.replace(/\D/g,'') : ''}?text=${encodeURIComponent(it.title + '\n' + it.text)}" target="_blank" class="self-start bg-green-600 text-white text-xs px-4 py-1.5 rounded-lg font-bold">
+                                <i class="fa-brands fa-whatsapp mr-1"></i>व्हॉट्सॲपवर पाठवा
+                            </a>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        function saveWhatsAppEntry(e, key) {
+            e.preventDefault();
+            const items = getData(key, []);
+            items.unshift({ title: document.getElementById('wa-title').value, phone: document.getElementById('wa-phone').value, text: document.getElementById('wa-text').value });
+            setData(key, items);
+            showToast('जतन केले!');
+            switchTab(key);
+        }
+
+        // Contacts Tab
+        function renderContactsTab(el) {
+            const items = getData('contacts', []);
+            el.innerHTML = `
+                <form onsubmit="saveContact(event)" class="bg-white p-5 rounded-2xl shadow-sm border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">पालक संपर्क जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input id="c-name" type="text" placeholder="पालक / विद्यार्थ्याचे नाव" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="c-class" type="text" placeholder="इयत्ता" class="border rounded-xl p-2.5 text-sm">
+                        <input id="c-phone" type="tel" placeholder="व्हॉट्सॲप नंबर" class="border rounded-xl p-2.5 text-sm" required>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">संपर्क जतन करा</button>
+                </form>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${items.map((c, i) => `
+                        <div class="bg-white p-4 rounded-2xl border flex justify-between items-center">
+                            <div><div class="font-bold">${c.name}</div><div class="text-xs text-slate-500">${c.cls || ''} | ${c.phone}</div></div>
+                            <div class="flex gap-2">
+                                <a href="https://wa.me/91${c.phone.replace(/\D/g,'')}" target="_blank" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-brands fa-whatsapp"></i></a>
+                                <button onclick="deleteItem('contacts', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        function saveContact(e) {
+            e.preventDefault();
+            const items = getData('contacts', []);
+            items.unshift({ name: document.getElementById('c-name').value, cls: document.getElementById('c-class').value, phone: document.getElementById('c-phone').value });
+            setData('contacts', items);
+            switchTab('contacts');
+        }
+
+        // Suggestions Tab (with Reply)
+        function renderSuggestionsTab(el) {
+            const items = getData('suggestions', []);
+            el.innerHTML = `<div class="space-y-3">
+                <h2 class="font-bold text-lg text-amber-800">पालक सूचना व उत्तरे</h2>
+                ${items.map((s, i) => `
+                    <div class="bg-white p-4 rounded-2xl border space-y-2">
+                        <div class="flex justify-between"><b>${s.name} (${s.cls || '-'})</b><button onclick="deleteItem('suggestions', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>
+                        <div class="text-xs text-slate-500">मोबाईल: ${s.phone}</div>
+                        <p class="text-sm">${s.text}</p>
+                        ${s.reply ? `<div class="bg-emerald-50 p-2 rounded-lg text-sm text-emerald-800"><b>उत्तर:</b> ${s.reply}</div>` : ''}
+                        <div class="flex gap-2">
+                            <input id="rep-${i}" type="text" placeholder="उत्तर लिहा..." class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
+                            <button onclick="replySuggestion(${i})" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold">उत्तर द्या</button>
+                        </div>
+                    </div>
+                `).join('') || `<p class="text-sm text-slate-400">कोणतीही सूचना नाही.</p>`}
+            </div>`;
+        }
+        function replySuggestion(i) {
+            const items = getData('suggestions', []);
+            items[i].reply = document.getElementById('rep-' + i).value;
+            setData('suggestions', items);
+            showToast('उत्तर जतन केले!');
+            switchTab('suggestions');
+        }
+
+        // Documents Tab
+        function renderDocumentsTab(el) {
+            const items = getData('documents', []);
+            el.innerHTML = `<div class="space-y-3">
+                <h2 class="font-bold text-lg text-rose-800">आलेले अर्ज / कागदपत्रे</h2>
+                ${items.map((d, i) => `
+                    <div class="bg-white p-4 rounded-2xl border space-y-2">
+                        <div class="flex justify-between"><b>${d.subject}</b><button onclick="deleteItem('documents', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>
+                        <div class="text-xs text-slate-500">${d.name} | ${d.phone}</div>
+                        <p class="text-sm">${d.note || ''}</p>
+                        ${renderPhotoGrid(d.photos)}
+                        ${d.reply ? `<div class="bg-indigo-50 p-2 rounded-lg text-sm text-indigo-900"><b>उत्तर:</b> ${d.reply}</div>` : ''}
+                        <div class="flex gap-2">
+                            <input id="doc-rep-${i}" type="text" placeholder="उत्तर लिहा..." class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
+                            <button onclick="replyDoc(${i})" class="bg-rose-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold">उत्तर द्या</button>
+                        </div>
+                    </div>
+                `).join('') || `<p class="text-sm text-slate-400">अजून कोणतेही कागदपत्र आलेले नाही.</p>`}
+            </div>`;
+        }
+        function replyDoc(i) {
+            const items = getData('documents', []);
+            items[i].reply = document.getElementById('doc-rep-' + i).value;
+            setData('documents', items);
+            showToast('उत्तर जतन केले!');
+            switchTab('documents');
+        }
+
+        // Fund Tab
+        function renderFundTab(el) {
+            const f = getData('fund', { bank: '', holder: '', acc: '', ifsc: '', upi: '' });
+            el.innerHTML = `
+                <form onsubmit="saveFund(event)" class="bg-white p-5 rounded-2xl border space-y-3 max-w-xl">
+                    <h2 class="font-bold text-lg text-purple-800">शाळा मदत निधी माहिती</h2>
+                    <input id="f-bank" value="${f.bank}" placeholder="बँकेचे नाव" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-holder" value="${f.holder}" placeholder="खातेदाराचे नाव" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-acc" value="${f.acc}" placeholder="खाते क्रमांक" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-ifsc" value="${f.ifsc}" placeholder="IFSC कोड" class="w-full border rounded-xl p-2.5 text-sm">
+                    <input id="f-upi" value="${f.upi}" placeholder="UPI ID (उदा. school@upi)" class="w-full border rounded-xl p-2.5 text-sm">
+                    <button type="submit" class="bg-purple-600 text-white px-5 py-2 rounded-xl text-sm font-bold">माहिती जतन करा</button>
+                </form>
+            `;
+        }
+        function saveFund(e) {
+            e.preventDefault();
+            setData('fund', {
+                bank: document.getElementById('f-bank').value,
+                holder: document.getElementById('f-holder').value,
+                acc: document.getElementById('f-acc').value,
+                ifsc: document.getElementById('f-ifsc').value,
+                upi: document.getElementById('f-upi').value
+            });
+            showToast('मदत निधी माहिती जतन झाली!');
+        }
+
+        // Social Media Tab
+        function renderSocialTab(el) {
+            const items = getData('social', []);
+            el.innerHTML = `
+                <form onsubmit="saveSocial(event)" class="bg-white p-5 rounded-2xl border space-y-3">
+                    <h2 class="font-bold text-lg text-indigo-900">सोशल मीडिया लिंक जोडा</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <select id="soc-platform" class="border rounded-xl p-2.5 text-sm">
+                            <option value="Facebook">Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="YouTube">YouTube</option>
+                        </select>
+                        <input id="soc-title" type="text" placeholder="शीर्षक" class="border rounded-xl p-2.5 text-sm" required>
+                        <input id="soc-url" type="url" placeholder="https://..." class="border rounded-xl p-2.5 text-sm" required>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold">लिंक जोडा</button>
+                </form>
+                <div class="space-y-2">
+                    ${items.map((s, i) => `<div class="bg-white p-3 rounded-xl border flex justify-between items-center"><div><b>${s.platform}:</b> <a href="${s.url}" target="_blank" class="text-indigo-600 underline">${s.title}</a></div><button onclick="deleteItem('social', ${i})" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>`).join('')}
+                </div>
+            `;
+        }
+        function saveSocial(e) {
+            e.preventDefault();
+            const items = getData('social', []);
+            items.unshift({ platform: document.getElementById('soc-platform').value, title: document.getElementById('soc-title').value, url: document.getElementById('soc-url').value });
+            setData('social', items);
+            switchTab('social');
+        }
+
+        // Public Modals & Rendering
+        function openPublicModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'public-board-modal') {
+                const items = getData('board', []);
+                document.getElementById('public-board-content').innerHTML = items.map(i => `<div class="p-3 bg-emerald-50 rounded-xl border"><div class="font-bold">${i.title}</div><p class="text-sm">${i.desc}</p>${renderPhotoGrid(i.photos)}</div>`).join('') || 'माहिती उपलब्ध नाही.';
+            } else if (id === 'public-plans-modal') {
+                const items = getData('plans', []);
+                document.getElementById('public-plans-content').innerHTML = items.map(i => `<div class="p-3 bg-sky-50 rounded-xl border"><div class="font-bold">${i.title} (${i.date || ''})</div><p class="text-sm">${i.desc}</p></div>`).join('') || 'माहिती उपलब्ध नाही.';
+            } else if (id === 'public-results-modal') {
+                const items = getData('results', []);
+                document.getElementById('public-results-content').innerHTML = items.length ? `<table class="w-full text-sm"><thead class="bg-slate-100"><tr><th class="p-2">नाव</th><th class="p-2">वर्ग</th><th class="p-2">गुण</th><th class="p-2">%</th><th class="p-2">स्थिती</th></tr></thead><tbody>${items.map(r => `<tr class="border-t"><td class="p-2">${r.name}</td><td class="p-2">${r.cls}</td><td class="p-2">${r.obt}/${r.total}</td><td class="p-2 font-bold">${r.pct}%</td><td class="p-2 font-bold ${r.status==='पास'?'text-emerald-600':'text-red-600'}">${r.status}</td></tr>`).join('')}</tbody></table>` : 'निकाल अजून जाहीर झालेला नाही.';
+            } else if (id === 'public-donation-modal') {
+                const f = getData('fund', {});
+                document.getElementById('public-donation-content').innerHTML = f.acc || f.upi ? `
+                    <p><b>बँक:</b> ${f.bank || '-'}</p>
+                    <p><b>खातेदार:</b> ${f.holder || '-'}</p>
+                    <p><b>खाते क्र.:</b> ${f.acc || '-'}</p>
+                    <p><b>IFSC:</b> ${f.ifsc || '-'}</p>
+                    <p><b>UPI ID:</b> ${f.upi || '-'}</p>
+                    ${f.upi ? `<a href="upi://pay?pa=${encodeURIComponent(f.upi)}&pn=School" class="block text-center bg-purple-600 text-white py-2 rounded-xl font-bold mt-2">UPI ने पैसे पाठवा</a>` : ''}
+                ` : 'अजून बँक माहिती जोडलेली नाही.';
+            }
+        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function submitPublicSuggestion(e) {
+            e.preventDefault();
+            const items = getData('suggestions', []);
+            items.unshift({ name: document.getElementById('pub-sug-name').value, phone: document.getElementById('pub-sug-phone').value, cls: document.getElementById('pub-sug-class').value, text: document.getElementById('pub-sug-text').value, reply: '' });
+            setData('suggestions', items);
+            closeModal('public-suggestion-modal');
+            e.target.reset();
+            showToast('तुमची सूचना शाळेकडे पाठवली आहे!');
+        }
+
+        async function submitPublicDocument(e) {
+            e.preventDefault();
+            const photos = await readFilesAsDataURLs(document.getElementById('pub-doc-files'));
+            const items = getData('documents', []);
+            items.unshift({ name: document.getElementById('pub-doc-name').value, phone: document.getElementById('pub-doc-phone').value, subject: document.getElementById('pub-doc-subject').value, note: document.getElementById('pub-doc-note').value, photos, reply: '' });
+            setData('documents', items);
+            closeModal('public-doc-modal');
+            e.target.reset();
+            showToast('तुमचे कागदपत्र पाठवले गेले!');
+        }
+
+        function renderPublicScreen() {
+            const people = getData('people', DEFAULT_PEOPLE);
+            document.getElementById('public-people-list').innerHTML = people.map(p => `
+                <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border">
+                    ${p.photo ? `<img src="${p.photo}" onclick="viewFullPhoto('${p.photo}')" class="w-10 h-10 rounded-full object-cover border cursor-pointer">` : `<div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-user text-sm"></i></div>`}
+                    <div><div class="text-[11px] font-bold text-indigo-600">${p.role}</div><div class="text-xs font-semibold">${p.name}</div></div>
+                </div>
+            `).join('');
+
+            const social = getData('social', []);
+            document.getElementById('public-social-links').innerHTML = social.map(s => `
+                <a href="${s.url}" target="_blank" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200">${s.platform}: ${s.title}</a>
+            `).join('');
+        }
+
+        // Download complete HTML file
+        function downloadIndexHtml() {
+            const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "index.html";
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            const visits = (parseInt(localStorage.getItem('school_visits') || '0', 10) + 1);
+            localStorage.setItem('school_visits', visits);
+            document.getElementById('public-visitor-count').textContent = visits;
+            renderPublicScreen();
+        };
+    </script>
+</body>
+</html>
