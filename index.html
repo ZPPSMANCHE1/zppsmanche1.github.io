@@ -1,6 +1,6 @@
 <!-- Google Sheet Live Sync Script -->
 <script>
-  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwl25fzWvS5z7vop52qwsgzsr2L4VUIFmUghOhm-2-Vw_4InXlsvcfYG_mxbk5AeK_y/exec";
+  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxQZqLEGRugFO6FMEn0PQHXXj6lgfApQeZ8xduUX_uoJlmUCYQAUIc3nm-_evkvkcwVpg/exec";
 
   // Google Drive फोटो लिंकला थेट दिसणाऱ्या इमेज लिंकमध्ये बदलणारे फंक्शन
   function formatPhotoUrl(url) {
@@ -22,7 +22,7 @@
       window.liveSchoolData = data;
       console.log("✅ Google Sheet डेटा यशस्वीरित्या लोड झाला:", data);
 
-      // उदाहरण १: शाळेचा फलक (Notice Board)
+      // शाळेचा फलक (Notice Board)
       const noticeContainer = document.getElementById("notice-board-container");
       if (data["शाळेचा_फलक"] && noticeContainer) {
         noticeContainer.innerHTML = data["शाळेचा_फलक"].map(item => `
@@ -34,7 +34,7 @@
         `).join("");
       }
 
-      // उदाहरण २: शिक्षकवृंद (फोटोसह)
+      // शिक्षकवृंद (फोटोसह)
       const teachersContainer = document.getElementById("teachers-container");
       if (data["शिक्षकवृंद"] && teachersContainer) {
         teachersContainer.innerHTML = data["शिक्षकवृंद"].map(t => `
@@ -62,7 +62,7 @@
       const result = await res.json();
       if (result.status === "success") {
         alert("✅ माहिती Google Sheet मध्ये यशस्वीरित्या सेव्ह झाली!");
-        syncFromGoogleSheet(); // लगेच वेबसाइटवर नवीन डेटा अपडेट करा
+        syncFromGoogleSheet();
       } else {
         alert("❌ त्रुटी: " + result.message);
       }
@@ -72,6 +72,5 @@
     }
   }
 
-  // वेबसाइट उघडताच आपोआप सिंक सुरू करा
   document.addEventListener("DOMContentLoaded", syncFromGoogleSheet);
 </script>
